@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AC AI Login</title>
+<style>
+body {
+    background:#08111f;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding-top:70px;
+}
+.box {
+    background:#101b2d;
+    border:2px solid #00eaff;
+    border-radius:15px;
+    padding:30px;
+    width:280px;
+    margin:auto;
+}
+input,button {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+button {
+    background:#00eaff;
+    border:0;
+    cursor:pointer;
+}
+#message {color:#00eaff;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h1 style="color:#00eaff">AC AI</h1>
+<h2>Login</h2>
+
+<form id="loginForm">
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+
+<p id="message"></p>
+<a href="signup.html" style="color:#00eaff">Create Account</a>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+
+    const savedUser = JSON.parse(localStorage.getItem("acai_user"));
+
+    if (!savedUser) {
+        document.getElementById("message").innerText =
+        "Please create an account first!";
+        return;
+    }
+
+    if (email === savedUser.email && password === savedUser.password) {
+        localStorage.setItem("acai_logged_in", "true");
+        window.location.href = "chat.html";
+    } else {
+        document.getElementById("message").innerText =
+        "Wrong Email or Password!";
+    }
+});
+</script>
+
+</body>
+</html>
